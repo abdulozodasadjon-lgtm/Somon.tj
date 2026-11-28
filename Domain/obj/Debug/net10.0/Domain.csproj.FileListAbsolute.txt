@@ -1,0 +1,11 @@
+D:\C#\SomonTj\Domain\bin\Debug\net10.0\Domain.deps.json
+D:\C#\SomonTj\Domain\bin\Debug\net10.0\Domain.dll
+D:\C#\SomonTj\Domain\bin\Debug\net10.0\Domain.pdb
+D:\C#\SomonTj\Domain\obj\Debug\net10.0\Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\C#\SomonTj\Domain\obj\Debug\net10.0\Domain.AssemblyInfoInputs.cache
+D:\C#\SomonTj\Domain\obj\Debug\net10.0\Domain.AssemblyInfo.cs
+D:\C#\SomonTj\Domain\obj\Debug\net10.0\Domain.csproj.CoreCompileInputs.cache
+D:\C#\SomonTj\Domain\obj\Debug\net10.0\Domain.dll
+D:\C#\SomonTj\Domain\obj\Debug\net10.0\refint\Domain.dll
+D:\C#\SomonTj\Domain\obj\Debug\net10.0\Domain.pdb
+D:\C#\SomonTj\Domain\obj\Debug\net10.0\ref\Domain.dll
