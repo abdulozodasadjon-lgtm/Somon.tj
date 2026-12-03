@@ -9,3 +9,4 @@ D:\C#\SomonTj\Domain\obj\Debug\net10.0\Domain.dll
 D:\C#\SomonTj\Domain\obj\Debug\net10.0\refint\Domain.dll
 D:\C#\SomonTj\Domain\obj\Debug\net10.0\Domain.pdb
 D:\C#\SomonTj\Domain\obj\Debug\net10.0\ref\Domain.dll
+D:\C#\SomonTj\Domain\obj\Debug\net10.0\Domain.sourcelink.json

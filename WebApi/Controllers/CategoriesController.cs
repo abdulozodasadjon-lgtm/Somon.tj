@@ -1,6 +1,7 @@
 using Application.DTOs;
 using Application.Interfaces;
 using Domain.Filters;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers;
@@ -13,10 +14,12 @@ public class CategoriesController : ControllerBase
     public CategoriesController(ICategoryService service) => _service = service;
 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<List<CategoryDto>>> GetAll([FromQuery] CategoryFilter filter, CancellationToken ct)
         => Ok(await _service.GetAllAsync(filter, ct));
 
     [HttpGet("{id:int}")]
+    [AllowAnonymous]
     public async Task<ActionResult<CategoryDto>> GetById(int id, CancellationToken ct)
     {
         var item = await _service.GetByIdAsync(id, ct);
@@ -24,6 +27,7 @@ public class CategoriesController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<CategoryDto>> Create(CategoryDto dto, CancellationToken ct)
     {
         var item = await _service.CreateAsync(dto, ct);
@@ -33,6 +37,7 @@ public class CategoriesController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Update(int id, CategoryDto dto, CancellationToken ct)
     {
         if (await _service.GetByIdAsync(id, ct) is null) return NotFound();
@@ -42,6 +47,7 @@ public class CategoriesController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
         if (await _service.GetByIdAsync(id, ct) is null) return NotFound();

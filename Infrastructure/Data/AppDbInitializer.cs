@@ -8,7 +8,20 @@ public static class AppDbInitializer
         BEGIN;
 
         ALTER TABLE "Categories"
-            ADD COLUMN IF NOT EXISTS "Description" character varying(1000) NOT NULL DEFAULT '';
+            ADD COLUMN IF NOT EXISTS "Description" character varying(1000) NOT NULL DEFAULT '',
+            ADD COLUMN IF NOT EXISTS "ParentCategoryId" integer;
+
+        ALTER TABLE "Users"
+            ADD COLUMN IF NOT EXISTS "Email" character varying(254),
+            ADD COLUMN IF NOT EXISTS "PasswordHash" text,
+            ADD COLUMN IF NOT EXISTS "Role" character varying(32) NOT NULL DEFAULT 'User';
+        UPDATE "Users"
+            SET "Email" = 'legacy-' || "Id"::text || '@invalid.local'
+            WHERE "Email" IS NULL OR btrim("Email") = '';
+        UPDATE "Users" SET "PasswordHash" = '!' WHERE "PasswordHash" IS NULL;
+        ALTER TABLE "Users" ALTER COLUMN "Email" SET NOT NULL;
+        ALTER TABLE "Users" ALTER COLUMN "PasswordHash" SET NOT NULL;
+        CREATE UNIQUE INDEX IF NOT EXISTS "IX_Users_Email" ON "Users" ("Email");
 
         ALTER TABLE "Products"
             ADD COLUMN IF NOT EXISTS "City" character varying(100) NOT NULL DEFAULT '',
@@ -40,6 +53,15 @@ public static class AppDbInitializer
                 ALTER TABLE "Reviews" ALTER COLUMN "ProductId" DROP NOT NULL;
             END IF;
 
+            IF NOT EXISTS (
+                SELECT 1 FROM pg_constraint
+                WHERE conname = 'FK_Categories_Categories_ParentCategoryId'
+            ) THEN
+                ALTER TABLE "Categories"
+                    ADD CONSTRAINT "FK_Categories_Categories_ParentCategoryId"
+                    FOREIGN KEY ("ParentCategoryId") REFERENCES "Categories" ("Id") ON DELETE RESTRICT;
+            END IF;
+
             IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'FK_Products_Users_UserId') THEN
                 ALTER TABLE "Products"
                     ADD CONSTRAINT "FK_Products_Users_UserId"
@@ -67,6 +89,7 @@ public static class AppDbInitializer
         $migration$;
 
         CREATE INDEX IF NOT EXISTS "IX_Products_UserId" ON "Products" ("UserId");
+        CREATE INDEX IF NOT EXISTS "IX_Categories_ParentCategoryId" ON "Categories" ("ParentCategoryId");
         CREATE INDEX IF NOT EXISTS "IX_Reviews_UserId_CreatedAt" ON "Reviews" ("UserId", "CreatedAt");
         CREATE INDEX IF NOT EXISTS "IX_Favorites_UserId_ProductId" ON "Favorites" ("UserId", "ProductId");
 

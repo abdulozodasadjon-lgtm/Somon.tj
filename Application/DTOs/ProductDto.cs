@@ -8,8 +8,6 @@ public class ProductDto : IValidatableObject
     [Required]
     public int CategoryId { get; set; }
 
-    [Range(1, int.MaxValue)]
-    [Required]
     public int UserId { get; set; }
     
     [Required, StringLength(150, MinimumLength = 2)]
