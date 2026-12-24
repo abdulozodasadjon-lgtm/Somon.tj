@@ -99,6 +99,10 @@ public static class AppDbInitializer
     public static async Task InitializeAsync(AppDbContext db, CancellationToken cancellationToken = default)
     {
         await db.Database.EnsureCreatedAsync(cancellationToken);
-        await db.Database.ExecuteSqlRawAsync(SchemaCompatibilitySql, cancellationToken);
+        // The compatibility script is PostgreSQL-specific; tests run on SQLite.
+        if (db.Database.IsNpgsql())
+        {
+            await db.Database.ExecuteSqlRawAsync(SchemaCompatibilitySql, cancellationToken);
+        }
     }
 }

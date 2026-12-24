@@ -12,4 +12,5 @@ public interface IProductRepo
     Task<bool> UserExists(int userId);
     public Task<bool> UpdateProduct(Product product);
     public Task<bool> DeleteProduct(int id);
+    Task<int> DeactivateCreatedBefore(DateTime cutoffUtc, CancellationToken cancellationToken = default);
 }

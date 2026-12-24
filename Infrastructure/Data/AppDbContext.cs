@@ -1,12 +1,10 @@
-using System.Net.Http.Headers;
 using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
-    private readonly DbContextOptions<AppDbContext> _options = options;
     public DbSet<Product> Products {get; set; }
     public DbSet<Category> Categories {get; set; }
     public DbSet<User> Users {get; set; }

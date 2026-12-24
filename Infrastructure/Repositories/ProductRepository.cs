@@ -148,4 +148,10 @@ public class ProductRepository(AppDbContext context) : IProductRepo
         return await context.SaveChangesAsync() > 0;
     }
 
+    public Task<int> DeactivateCreatedBefore(DateTime cutoffUtc, CancellationToken cancellationToken = default)
+        => context.Products
+            .Where(product => product.IsActive && product.CreatedAt < cutoffUtc)
+            .ExecuteUpdateAsync(
+                update => update.SetProperty(product => product.IsActive, false),
+                cancellationToken);
 }

@@ -1,9 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "bT1G+u1NN8U=",
+  "dgSpecHash": "UXfkDBEyrEQ=",
   "success": true,
   "projectFilePath": "D:\\C#\\SomonTj\\Application\\Application.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\hp\\.nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
+    "C:\\Users\\hp\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\12.2.0\\fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512",
     "C:\\Users\\hp\\.nuget\\packages\\microsoft.entityframeworkcore\\10.0.15\\microsoft.entityframeworkcore.10.0.15.nupkg.sha512",
     "C:\\Users\\hp\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\10.0.15\\microsoft.entityframeworkcore.abstractions.10.0.15.nupkg.sha512",
     "C:\\Users\\hp\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\10.0.15\\microsoft.entityframeworkcore.analyzers.10.0.15.nupkg.sha512",
@@ -20,15 +22,5 @@
     "C:\\Users\\hp\\.nuget\\packages\\npgsql\\10.0.4\\npgsql.10.0.4.nupkg.sha512",
     "C:\\Users\\hp\\.nuget\\packages\\npgsql.entityframeworkcore.postgresql\\10.0.4\\npgsql.entityframeworkcore.postgresql.10.0.4.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1900",
-      "level": "Warning",
-      "message": "Произошла ошибка при получении данных уязвимости пакета: Этот хост неизвестен. (api.nuget.org:443)",
-      "projectPath": "D:\\C#\\SomonTj\\Application\\Application.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\C#\\SomonTj\\Application\\Application.csproj",
-      "targetGraphs": []
-    }
-  ]
+  "logs": []
 }
